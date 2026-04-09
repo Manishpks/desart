@@ -33,8 +33,8 @@ func (p *PythonProvider) Snapshot(ctx context.Context) (any, error) {
 	version := strings.TrimSpace(string(output))
 	version = strings.Replace(version, "Python ", "", 1)
 
-	cmd = exec.CommandContext(ctx, "pip", "list", "--format=json")
-	_, err = cmd.CombinedOutput()
+	cmd = exec.CommandContext(ctx, "pip", "freeze")
+	pip_packages, err := cmd.CombinedOutput()
 	if err != nil {
 		return map[string]models.Language{
 			"python": {
@@ -45,9 +45,7 @@ func (p *PythonProvider) Snapshot(ctx context.Context) (any, error) {
 		}, nil
 	}
 
-	// TODO: Parse JSON and extract package names
-	// we'll skip package list for now
-	packages := []string{}
+	packages := strings.Split(strings.TrimSpace(string(pip_packages)), "\n")
 
 	return map[string]models.Language{
 		"python": {

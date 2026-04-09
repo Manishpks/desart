@@ -27,10 +27,10 @@ func runSnapshot(cmd *cobra.Command, args []string) error {
 	logger.Info("Creating snapshot", "output", output)
 
 	reg := registry.NewRegistry()
-	reg.Register(providers.NewDockerProvider())
+	// reg.Register(providers.NewDockerProvider())
 	reg.Register(providers.NewPythonProvider())
-	reg.Register(providers.NewGitProvider())
-	reg.Register(providers.NewGoProvider())
+	// reg.Register(providers.NewGitProvider())
+	// reg.Register(providers.NewGoProvider())
 
 	engine := snapshot.NewEngine(reg, logger)
 

@@ -33,7 +33,7 @@ func Execute() {
 
 func init() {
 	rootCmd.AddCommand(snapshotCmd)
-	rootCmd.AddCommand(restoreCmd)
-	rootCmd.AddCommand(validateCmd)
-	rootCmd.AddCommand(diffCmd)
+	// rootCmd.AddCommand(restoreCmd)
+	// rootCmd.AddCommand(validateCmd)
+	// rootCmd.AddCommand(diffCmd)
 }
